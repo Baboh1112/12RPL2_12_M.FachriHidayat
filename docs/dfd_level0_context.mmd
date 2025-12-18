@@ -1,0 +1,17 @@
+flowchart LR
+    ext1[Staf]:::ext
+    ext2[Manajer]:::ext
+    ext3[Admin]:::ext
+    sys[[Aplikasi Jurnal]]:::proc
+
+    ext1 -- Pengajuan Proyek / Dokumen --> sys
+    sys -- Notifikasi Status / Laporan --> ext1
+
+    ext2 -- Verifikasi / Komentar --> sys
+    sys -- Notifikasi Keputusan / Daftar Pengajuan --> ext2
+
+    ext3 -- Manajemen User & Klien --> sys
+    sys -- Laporan Admin / Audit --> ext3
+
+    classDef ext fill:#fff,stroke:#333,stroke-width:1px
+    classDef proc fill:#e0ecff,stroke:#2563eb,stroke-width:1.5px

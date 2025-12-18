@@ -1,0 +1,104 @@
+@startuml
+class User {
+  +id: int
+  +username: varchar
+  +password: varchar
+  +email: varchar
+  +full_name: varchar
+  +role: enum
+  +status: enum
+  +created_at: timestamp
+  +updated_at: timestamp
+  +last_login: timestamp
+}
+class Client {
+  +id: int
+  +client_name: varchar
+  +contact_person: varchar
+  +email: varchar
+  +phone: varchar
+  +address: text
+  +company: varchar
+  +status: enum
+  +created_at: timestamp
+  +updated_at: timestamp
+}
+class Project {
+  +id: int
+  +project_name: varchar
+  +description: text
+  +location: varchar
+  +estimated_budget: decimal
+  +actual_budget: decimal
+  +start_date: date
+  +end_date: date
+  +estimated_duration: int
+  +actual_duration: int
+  +status: enum
+  +priority: enum
+  +progress: int
+  +notes: text
+  +created_at: timestamp
+  +updated_at: timestamp
+}
+class ProjectDocument {
+  +id: int
+  +document_name: varchar
+  +file_path: varchar
+  +file_size: int
+  +file_type: varchar
+  +upload_date: timestamp
+  +description: text
+}
+class ProjectApproval {
+  +id: int
+  +approval_date: timestamp
+  +status: enum
+  +comments: text
+  +revision_notes: text
+}
+class ProjectTask {
+  +id: int
+  +task_name: varchar
+  +description: text
+  +start_date: date
+  +due_date: date
+  +status: enum
+  +priority: enum
+  +progress: int
+  +created_at: timestamp
+  +updated_at: timestamp
+}
+class AuditLog {
+  +id: int
+  +action: varchar
+  +table_name: varchar
+  +record_id: int
+  +old_values: json
+  +new_values: json
+  +ip_address: varchar
+  +user_agent: text
+  +created_at: timestamp
+}
+class Notification {
+  +id: int
+  +title: varchar
+  +message: text
+  +type: enum
+  +is_read: tinyint
+  +related_table: varchar
+  +related_id: int
+  +created_at: timestamp
+}
+
+User "1" -- "*" Project : creates
+Client "1" -- "*" Project : owns
+Project "1" -- "*" ProjectDocument : has
+User "1" -- "*" ProjectDocument : uploads
+Project "1" -- "*" ProjectApproval : has
+User "1" -- "*" ProjectApproval : approves
+Project "1" -- "*" ProjectTask : has
+User "0..1" -- "*" ProjectTask : assigned_to
+User "1" -- "*" AuditLog : actor
+User "1" -- "*" Notification : target
+@enduml

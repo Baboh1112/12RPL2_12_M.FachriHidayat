@@ -1,0 +1,113 @@
+erDiagram
+    USERS {
+        int id PK
+        varchar username
+        varchar password
+        varchar email
+        varchar full_name
+        enum role
+        enum status
+        timestamp created_at
+        timestamp updated_at
+        timestamp last_login
+    }
+    CLIENTS {
+        int id PK
+        varchar client_name
+        varchar contact_person
+        varchar email
+        varchar phone
+        text address
+        varchar company
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+    PROJECTS {
+        int id PK
+        varchar project_name
+        text description
+        varchar location
+        int client_id FK
+        int user_id FK
+        decimal estimated_budget
+        decimal actual_budget
+        date start_date
+        date end_date
+        int estimated_duration
+        int actual_duration
+        enum status
+        enum priority
+        int progress
+        text notes
+        timestamp created_at
+        timestamp updated_at
+    }
+    PROJECT_DOCUMENTS {
+        int id PK
+        int project_id FK
+        varchar document_name
+        varchar file_path
+        int file_size
+        varchar file_type
+        int uploaded_by FK
+        timestamp upload_date
+        text description
+    }
+    PROJECT_APPROVALS {
+        int id PK
+        int project_id FK
+        int approved_by FK
+        timestamp approval_date
+        enum status
+        text comments
+        text revision_notes
+    }
+    PROJECT_TASKS {
+        int id PK
+        int project_id FK
+        varchar task_name
+        text description
+        int assigned_to FK
+        date start_date
+        date due_date
+        enum status
+        enum priority
+        int progress
+        timestamp created_at
+        timestamp updated_at
+    }
+    AUDIT_LOGS {
+        int id PK
+        int user_id FK
+        varchar action
+        varchar table_name
+        int record_id
+        json old_values
+        json new_values
+        varchar ip_address
+        text user_agent
+        timestamp created_at
+    }
+    NOTIFICATIONS {
+        int id PK
+        int user_id FK
+        varchar title
+        text message
+        enum type
+        tinyint is_read
+        varchar related_table
+        int related_id
+        timestamp created_at
+    }
+
+    USERS ||--o{ PROJECTS : user_id
+    CLIENTS ||--o{ PROJECTS : client_id
+    PROJECTS ||--o{ PROJECT_DOCUMENTS : project_id
+    USERS ||--o{ PROJECT_DOCUMENTS : uploaded_by
+    PROJECTS ||--o{ PROJECT_APPROVALS : project_id
+    USERS ||--o{ PROJECT_APPROVALS : approved_by
+    PROJECTS ||--o{ PROJECT_TASKS : project_id
+    USERS ||--o{ PROJECT_TASKS : assigned_to
+    USERS ||--o{ AUDIT_LOGS : user_id
+    USERS ||--o{ NOTIFICATIONS : user_id

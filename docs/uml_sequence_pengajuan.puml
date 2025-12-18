@@ -1,0 +1,28 @@
+@startuml
+actor Staf
+participant "Web App" as App
+database DB
+actor Manajer
+
+Staf -> App: Login
+App -> DB: Validasi kredensial
+DB --> App: OK
+App -> Staf: Dashboard
+
+Staf -> App: Ajukan Proyek + Upload Dokumen
+App -> App: Validasi data + CSRF + Validasi file
+App -> DB: INSERT Project, Documents
+App -> DB: INSERT Audit Log
+App -> DB: INSERT Notification (untuk Manajer)
+App -> Staf: Pengajuan Terkirim
+
+Manajer -> App: Buka Daftar Pengajuan Pending
+App -> DB: SELECT Projects Pending
+DB --> App: Data
+App -> Manajer: Tampilkan Data
+
+Manajer -> App: Approve/Reject/Revisi
+App -> DB: INSERT/UPDATE Approval + Update Project.status
+App -> DB: INSERT Notification (untuk Staf)
+App -> Staf: Status Diperbarui
+@enduml

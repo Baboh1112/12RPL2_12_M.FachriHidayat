@@ -1,0 +1,22 @@
+flowchart TD
+    A[Mulai] --> B{Login}
+    B -->|Berhasil| C[Dashboard per Peran]
+    B -->|Gagal| B1[Tampilkan Error] --> B
+    C --> D{Buat Pengajuan Proyek}
+    D --> E[Isi Form + Upload Dokumen]
+    E --> F{Validasi & CSRF}
+    F -->|Valid| G[Simpan Projects + Documents]
+    F -->|Tidak Valid| E
+    G --> H[Kirim Notifikasi ke Manajer]
+    H --> I{Manajer Verifikasi}
+    I -->|Approve| J[Set Status approved / pending->approved]
+    I -->|Reject| K[Set Status rejected]
+    I -->|Minta Revisi| L[Set Status needs_revision]
+    J --> M[Opsional: Buat Tasks]
+    K --> N[Tampilkan Alasan Penolakan]
+    L --> O[Staf Revisi Form/Dokumen]
+    O --> F
+    M --> P[Proyek Berjalan]
+    P --> Q{Update Progress / Laporan}
+    Q --> R[Generate Laporan]
+    R --> S[Selesai]
